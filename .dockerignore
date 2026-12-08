@@ -1,0 +1,8 @@
+*
+!tradeswarm/
+!tradeswarm/*.py
+!static/
+!static/index.html
+!mt5_observer/
+!mt5_observer/*.py
+!mt5_observer/Dockerfile

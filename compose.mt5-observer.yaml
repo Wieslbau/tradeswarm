@@ -1,0 +1,24 @@
+# Runs separately from the existing VPS stack; does not create or restart MT5.
+name: tradeswarm-mt5-observer
+services:
+  observer:
+    build:
+      context: .
+      dockerfile: mt5_observer/Dockerfile
+    environment:
+      MT5_RPC_HOST: ${MT5_RPC_HOST:-mt5}
+      MT5_RPC_PORT: "8001"
+    ports:
+      - "127.0.0.1:8084:8084"
+    networks:
+      - mt5_network
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  mt5_network:
+    external: true
+    name: ${MT5_DOCKER_NETWORK:?Bitte MT5_DOCKER_NETWORK setzen}
